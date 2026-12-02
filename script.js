@@ -2,7 +2,9 @@
 // NORTH SPACE SAFETY ACADEMY — FINAL WORKING SCRIPT
 // iPhone + Android + Desktop Compatible
 // ================================================================
-
+window.onerror = function(msg, url, line) {
+  alert('❌ ERROR: ' + msg + '\nLine: ' + line);
+};
 // ---------- MOBILE NAV ----------
 var hamburger = document.getElementById('hamburger');
 var navMenu = document.querySelector('.nav-menu');
