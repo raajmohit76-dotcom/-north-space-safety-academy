@@ -1,160 +1,130 @@
 // ================================================================
-// NORTH SPACE SAFETY ACADEMY — MAIN SCRIPT
+// NORTH SPACE SAFETY ACADEMY — FINAL WORKING SCRIPT
+// iPhone + Android + Desktop Compatible
 // ================================================================
 
-// ---------- MOBILE NAV MENU ----------
-const hamburger = document.getElementById('hamburger');
-const navMenu = document.querySelector('.nav-menu');
-const navLinks = document.querySelectorAll('.nav-link');
+// ---------- MOBILE NAV ----------
+var hamburger = document.getElementById('hamburger');
+var navMenu = document.querySelector('.nav-menu');
+var navLinks = document.querySelectorAll('.nav-link');
 
 if (hamburger && navMenu) {
-  hamburger.addEventListener('click', () => {
+  hamburger.addEventListener('click', function () {
     navMenu.classList.toggle('active');
   });
 }
 
-navLinks.forEach(link => {
-  link.addEventListener('click', () => {
+navLinks.forEach(function (link) {
+  link.addEventListener('click', function () {
     if (navMenu) navMenu.classList.remove('active');
   });
 });
 
-// ---------- ACTIVE NAV ON SCROLL ----------
-const sections = document.querySelectorAll('section[id]');
-window.addEventListener('scroll', () => {
-  let current = '';
-  sections.forEach(section => {
-    const sectionTop = section.offsetTop - 120;
-    if (window.scrollY >= sectionTop) current = section.getAttribute('id');
-  });
-  navLinks.forEach(link => {
-    link.classList.remove('active');
-    if (link.getAttribute('href') === '#' + current) link.classList.add('active');
-  });
-});
+// ---------- COURSE BUTTONS ----------
+var courseButtons = document.querySelectorAll('.course-btn');
+var courseSelect = document.getElementById('courseSelect');
 
-// ---------- COURSE ENROLL BUTTONS ----------
-const courseButtons = document.querySelectorAll('.course-btn');
-const courseSelect = document.getElementById('courseSelect');
-
-courseButtons.forEach(btn => {
-  btn.addEventListener('click', () => {
-    const courseName = btn.getAttribute('data-course');
+courseButtons.forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var courseName = btn.getAttribute('data-course');
     if (courseSelect) courseSelect.value = courseName;
-    document.getElementById('admission').scrollIntoView({ behavior: 'smooth' });
+    var adm = document.getElementById('admission');
+    if (adm) adm.scrollIntoView({ behavior: 'smooth' });
   });
 });
 
 // ================================================================
-// ADMISSION FORM → WHATSAPP
+// ADMISSION FORM SUBMIT → WHATSAPP (iPhone Safe)
 // ================================================================
-const admissionForm = document.getElementById('admissionForm');
+document.addEventListener('DOMContentLoaded', function () {
 
-if (admissionForm) {
-  admissionForm.addEventListener('submit', function (e) {
+  var form = document.getElementById('admissionForm');
+  if (!form) {
+    alert('ERROR: Form not found in index.html');
+    return;
+  }
+
+  form.addEventListener('submit', function (e) {
+    // Step 1: Page reload STOP
     e.preventDefault();
+    e.stopPropagation();
 
-    // Get submit button
-    const submitBtn = admissionForm.querySelector('.btn-submit');
-    const originalBtnHTML = submitBtn.innerHTML;
+    // Step 2: Values collect karo
+    var fullName      = (document.getElementById('fullName') || {}).value || '';
+    var fatherName    = (document.getElementById('fatherName') || {}).value || '';
+    var mobile        = (document.getElementById('mobile') || {}).value || '';
+    var whatsapp      = (document.getElementById('whatsapp') || {}).value || '';
+    var email         = (document.getElementById('email') || {}).value || '';
+    var qualification = (document.getElementById('qualification') || {}).value || '';
+    var address       = (document.getElementById('address') || {}).value || '';
+    var course        = (document.getElementById('courseSelect') || {}).value || '';
+    var classModeEl   = document.querySelector('input[name="classMode"]:checked');
 
-    // Collect values
-    const fullName     = document.getElementById('fullName').value.trim();
-    const fatherName   = document.getElementById('fatherName').value.trim();
-    const mobile       = document.getElementById('mobile').value.trim();
-    const whatsapp     = document.getElementById('whatsapp').value.trim();
-    const email        = document.getElementById('email').value.trim();
-    const qualification= document.getElementById('qualification').value.trim();
-    const address      = document.getElementById('address').value.trim();
-    const course       = document.getElementById('courseSelect').value;
-    const classModeEl  = document.querySelector('input[name="classMode"]:checked');
+    fullName      = fullName.trim();
+    fatherName    = fatherName.trim();
+    mobile        = mobile.trim();
+    whatsapp      = whatsapp.trim();
+    email         = email.trim();
+    qualification = qualification.trim();
+    address       = address.trim();
 
-    // ---- VALIDATION ----
-    if (!fullName || !fatherName || !mobile || !whatsapp || !email ||
-        !qualification || !address || !course || !classModeEl) {
-      alert('⚠️ Please fill all required fields and select Class Mode.');
+    // Step 3: Validation
+    if (!fullName || !fatherName || !mobile || !whatsapp || !email || !qualification || !address || !course) {
+      alert('⚠️ Please fill ALL required fields.');
       return;
     }
 
     if (!/^[0-9]{10}$/.test(mobile)) {
-      alert('⚠️ Please enter a valid 10-digit mobile number.');
+      alert('⚠️ Mobile number must be exactly 10 digits.');
       return;
     }
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      alert('⚠️ Please enter a valid email address.');
+    if (!classModeEl) {
+      alert('⚠️ Please select Class Mode (Online / Offline).');
       return;
     }
 
-    const classMode = classModeEl.value;
+    var classMode = classModeEl.value;
 
-    // ---- BUILD WHATSAPP MESSAGE ----
-    const message =
-`*NEW ADMISSION APPLICATION*
-━━━━━━━━━━━━━━━━━━━━
-*NORTH SPACE SAFETY PROFESSIONAL ACADEMY PVT. LTD.*
+    // Step 4: WhatsApp message banao
+    var message = '*NEW ADMISSION APPLICATION*\n';
+    message += '━━━━━━━━━━━━━━━━━━━━\n';
+    message += '*NORTH SPACE SAFETY PROFESSIONAL ACADEMY PVT. LTD.*\n\n';
+    message += '👤 *Student Name:* ' + fullName + '\n';
+    message += '👨 *Father Name:* ' + fatherName + '\n';
+    message += '📱 *Mobile:* ' + mobile + '\n';
+    message += '💬 *WhatsApp:* ' + whatsapp + '\n';
+    message += '✉️ *Email:* ' + email + '\n';
+    message += '🎓 *Qualification:* ' + qualification + '\n';
+    message += '🏠 *Address:* ' + address + '\n';
+    message += '📚 *Course:* ' + course + '\n';
+    message += '💻 *Class Mode:* ' + classMode + '\n';
+    message += '━━━━━━━━━━━━━━━━━━━━\n';
+    message += '_Please process this admission application._\n';
+    message += '*Safety Today… A Better Tomorrow…*';
 
-👤 *Student Name:* ${fullName}
-👨 *Father's Name:* ${fatherName}
-📱 *Mobile:* ${mobile}
-💬 *WhatsApp:* ${whatsapp}
-✉️ *Email:* ${email}
-🎓 *Qualification:* ${qualification}
-🏠 *Address:* ${address}
-📚 *Course Selected:* ${course}
-💻 *Class Mode:* ${classMode}
-━━━━━━━━━━━━━━━━━━━━
-_Please process this admission application._
-*Safety Today… A Better Tomorrow…*`;
+    // Step 5: WhatsApp URL
+    var phone = '919142376039';
+    var waURL = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(message);
 
-    // ---- WHATSAPP URL ----
-    const phoneNumber = '919142376039';
-    const encodedMessage = encodeURIComponent(message);
-    const whatsappURL = 'https://wa.me/' + phoneNumber + '?text=' + encodedMessage;
+    // Step 6: Button feedback
+    var submitBtn = form.querySelector('.btn-submit');
+    if (submitBtn) {
+      submitBtn.innerHTML = '⏳ Opening WhatsApp...';
+      submitBtn.disabled = true;
+    }
 
-    // ---- SHOW FEEDBACK ON BUTTON ----
-    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Opening WhatsApp...';
-    submitBtn.disabled = true;
+    // Step 7: iPhone Safari SAFE redirect (same tab)
+    window.location.href = waURL;
 
-    // ---- OPEN WHATSAPP ----
-    // Try window.open first; if blocked, fallback to location
- // ---- OPEN WHATSAPP (iPhone + Android + Desktop compatible) ----
-    // iPhone Safari window.open block karta hai — direct location use karo
-    
-    // Detect iPhone / iPad / iPod
-    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || 
-                  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    
-    if (isIOS) {
-      // iPhone/iPad: same tab me redirect (Safari WhatsApp app khol dega)
-      window.location.href = whatsappURL;
-    } else {
-      // Android / Desktop: new tab try karo, block ho toh same tab
-      const newWindow = window.open(whatsappURL, '_blank');
-      if (!newWindow || newWindow.closed || typeof newWindow.closed === 'undefined') {
-        window.location.href = whatsappURL;
-      }
-    
-
-    // ---- RESET BUTTON + FORM AFTER 3 SEC ----
-    setTimeout(() => {
-      submitBtn.innerHTML = '<i class="fas fa-check-circle"></i> Application Sent!';
-      setTimeout(() => {
-        submitBtn.innerHTML = originalBtnHTML;
+    // Step 8: 5 sec baad button reset
+    setTimeout(function () {
+      if (submitBtn) {
+        submitBtn.innerHTML = 'Submit Application <i class="fab fa-whatsapp"></i>';
         submitBtn.disabled = false;
-        admissionForm.reset();
-      }, 2000);
-    }, 1500);
+      }
+    }, 5000);
   });
-}
 
-// ---------- GOOGLE DRIVE LINK CHECK ----------
-const studyBtn = document.querySelector('.btn-study');
-if (studyBtn) {
-  studyBtn.addEventListener('click', function (e) {
-    if (this.getAttribute('href') === 'GOOGLE_DRIVE_LINK_HERE') {
-      e.preventDefault();
-      alert('📚 Study material link will be updated soon.\n\nPlease contact the academy directly:\nWhatsApp: +91-9142376039');
-    }
-  });
-}
+  console.log('✅ Form listener attached — ready to submit');
+});
