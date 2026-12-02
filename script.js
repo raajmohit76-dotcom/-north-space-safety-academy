@@ -118,12 +118,23 @@ _Please process this admission application._
 
     // ---- OPEN WHATSAPP ----
     // Try window.open first; if blocked, fallback to location
-    const newWindow = window.open(whatsappURL, '_blank');
-
-    if (!newWindow || newWindow.closed || typeof newWindow.closed === 'undefined') {
-      // Popup blocked → redirect same tab
+ // ---- OPEN WHATSAPP (iPhone + Android + Desktop compatible) ----
+    // iPhone Safari window.open block karta hai — direct location use karo
+    
+    // Detect iPhone / iPad / iPod
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || 
+                  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    
+    if (isIOS) {
+      // iPhone/iPad: same tab me redirect (Safari WhatsApp app khol dega)
       window.location.href = whatsappURL;
-    }
+    } else {
+      // Android / Desktop: new tab try karo, block ho toh same tab
+      const newWindow = window.open(whatsappURL, '_blank');
+      if (!newWindow || newWindow.closed || typeof newWindow.closed === 'undefined') {
+        window.location.href = whatsappURL;
+      }
+    
 
     // ---- RESET BUTTON + FORM AFTER 3 SEC ----
     setTimeout(() => {
