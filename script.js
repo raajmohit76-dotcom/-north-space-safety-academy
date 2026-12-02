@@ -107,6 +107,17 @@ Safety Today… A Better Tomorrow…`;
   const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
 
   window.open(whatsappURL, '_blank');
+  // Success feedback
+  const submitBtn = document.querySelector('.btn-submit');
+  const originalText = submitBtn.innerHTML;
+  submitBtn.innerHTML = '<i class="fas fa-check-circle"></i> Opening WhatsApp...';
+  submitBtn.disabled = true;
+  
+  setTimeout(() => {
+    submitBtn.innerHTML = originalText;
+    submitBtn.disabled = false;
+    admissionForm.reset();
+  }, 3000);
 
   // Optional: reset form after sending
   // admissionForm.reset();
